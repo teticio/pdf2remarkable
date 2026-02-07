@@ -1,8 +1,11 @@
 [tool.poetry]
-name = "pdf2remarkable"
-version = "0.1.0"
-description = ""
-authors = ["Robert Dargavel Smith <teticio@gmail.com>"]
+name = "file2rm"
+version = "0.2.0"
+description = "Upload files to the Remarkable Cloud"
+authors = [
+  "Robert Dargavel Smith <teticio@gmail.com>",
+  "Nikolas Kuschnig <nikolas.kuschnig@monash.edu"
+]
 readme = "README.md"
 packages = [{ include = "src" }]
 
@@ -16,4 +19,5 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
+file2rm = "src.file2rm:main"
 pdf2remarkable = "src.pdf2remarkable:main"
