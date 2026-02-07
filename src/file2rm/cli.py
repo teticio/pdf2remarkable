@@ -136,7 +136,8 @@ def convert_epub_to_pdf(epub_path: str, timeout_s: int = 300) -> bytes:
         else:
             raise RuntimeError(
                 "No EPUB converter found. Install `ebook-convert` (Calibre) or `pandoc`, "
-                "or use --epub-convert never."
+                    "or use --epub-convert never.\n"
+                    "(Ubuntu: apt install calibre | pandoc · Arch: pacman -S calibre | pandoc)"
             )
 
         with open(out_pdf, "rb") as f:
@@ -175,6 +176,7 @@ class File2RM:
                 timeout=300,
             )
             response.raise_for_status()
+            os.makedirs(os.path.dirname(dotfile_new), exist_ok=True)
             with open(dotfile_new, "w", encoding="utf-8") as f:
                 f.write(response.text.strip() + "\n")
             dotfile_path = dotfile_new

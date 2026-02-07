@@ -6,7 +6,7 @@ This module keeps the old console script (`pdf2remarkable`) working.
 
 from __future__ import annotations
 
-from .file2rm import main
+from .cli import main
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ authors = [
   "Nikolas Kuschnig <nikolas.kuschnig@monash.edu"
 ]
 readme = "README.md"
-packages = [{ include = "src" }]
+packages = [{ include = "file2rm", from = "src" }]
 
 [tool.poetry.dependencies]
 python = ">=3.10"
@@ -19,5 +19,5 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
-file2rm = "src.file2rm:main"
-pdf2remarkable = "src.pdf2remarkable:main"
+file2rm = "file2rm.cli:main"
+pdf2remarkable = "file2rm.pdf2remarkable:main"
